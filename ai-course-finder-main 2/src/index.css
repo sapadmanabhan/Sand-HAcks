@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* FitMyPrep Theme - Pastel pink and blue */
+    --background: 240 20% 98%;
+    --foreground: 220 40% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 20%;
+
+    /* Pastel blue primary */
+    --primary: 225 60% 72%;
+    --primary-foreground: 220 40% 20%;
+
+    --secondary: 340 30% 96%;
+    --secondary-foreground: 220 40% 20%;
+
+    --muted: 240 15% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    /* Pastel pink accent */
+    --accent: 340 50% 85%;
+    --accent-foreground: 220 40% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 90%;
+    --input: 240 15% 90%;
+    --ring: 225 60% 72%;
+
+    --radius: 1rem;
+
+    /* Custom tokens - FitMyPrep pastel style */
+    --gradient-hero: linear-gradient(135deg, hsl(225 60% 72%) 0%, hsl(340 50% 85%) 100%);
+    --gradient-card-highlight: linear-gradient(135deg, hsl(225 60% 72% / 0.1) 0%, hsl(340 50% 85% / 0.1) 100%);
+    --gradient-text: linear-gradient(135deg, hsl(225 60% 60%) 0%, hsl(340 50% 70%) 100%);
+    --shadow-card: 0 4px 24px -4px hsl(220 40% 20% / 0.06);
+    --shadow-card-hover: 0 12px 40px -8px hsl(220 40% 20% / 0.1);
+    --shadow-highlight: 0 0 0 4px hsl(225 60% 72% / 0.15);
+
+    --sidebar-background: 0 0% 99%;
+    --sidebar-foreground: 220 40% 20%;
+    --sidebar-primary: 225 60% 72%;
+    --sidebar-primary-foreground: 220 40% 20%;
+    --sidebar-accent: 340 30% 96%;
+    --sidebar-accent-foreground: 220 40% 20%;
+    --sidebar-border: 240 15% 90%;
+    --sidebar-ring: 225 60% 72%;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 240 15% 95%;
+
+    --card: 220 30% 12%;
+    --card-foreground: 240 15% 95%;
+
+    --popover: 220 30% 12%;
+    --popover-foreground: 240 15% 95%;
+
+    --primary: 225 60% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 30% 16%;
+    --secondary-foreground: 240 15% 95%;
+
+    --muted: 220 30% 16%;
+    --muted-foreground: 220 15% 60%;
+
+    --accent: 340 50% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 225 60% 65%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(225 60% 55%) 0%, hsl(340 50% 65%) 100%);
+    --sidebar-background: 220 30% 10%;
+    --sidebar-foreground: 240 15% 95%;
+    --sidebar-primary: 225 60% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 16%;
+    --sidebar-accent-foreground: 240 15% 95%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 225 60% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .card-highlight {
+    background: var(--gradient-card-highlight);
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s ease;
+  }
+
+  .card-highlight:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  /* FitMyPrep brand typography - Blocky slab serif */
+  .brand-title {
+    font-family: 'Alfa Slab One', serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: hsl(220 40% 15%);
+  }
+
+  .brand-tagline {
+    background-color: hsl(225 60% 82%);
+    color: hsl(220 40% 20%);
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    display: inline-block;
+  }
+
+  /* Soft blob decorations */
+  .blob-decoration {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+  }
+
+  .blob-pink {
+    background: hsl(340 50% 85%);
+  }
+
+  .blob-blue {
+    background: hsl(225 60% 85%);
+  }
+}
